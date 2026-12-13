@@ -1,9 +1,9 @@
-package org.firstinspires.ftc.teamcode.Testing;
+package org.firstinspires.ftc.teamcode.NHSRoboticsCode.McMicheal2.Testing;
 
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
-import org.firstinspires.ftc.teamcode.Mechanisms.Drivetrain;
+import org.firstinspires.ftc.teamcode.NHSRoboticsCode.McMicheal2.Mechanisms.Drivetrain;
 
 @TeleOp
 public class Heading extends OpMode {

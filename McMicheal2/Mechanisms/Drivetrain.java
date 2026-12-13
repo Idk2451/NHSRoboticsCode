@@ -1,14 +1,14 @@
-package org.firstinspires.ftc.teamcode.Mechanisms;
+package org.firstinspires.ftc.teamcode.NHSRoboticsCode.McMicheal2.Mechanisms;
 
 import androidx.annotation.NonNull;
 
 import com.qualcomm.hardware.rev.RevHubOrientationOnRobot;
 import com.qualcomm.robotcore.hardware.DcMotor;
+import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.hardware.IMU;
 import com.qualcomm.robotcore.hardware.Servo;
 import com.qualcomm.robotcore.util.Range;
-
 import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
 import org.firstinspires.ftc.robotcore.external.navigation.YawPitchRollAngles;
 
@@ -20,8 +20,11 @@ public class Drivetrain {
     private DcMotor front_right;
     private DcMotor back_left;
     private DcMotor back_right;
+    private DcMotor launcher;
+    private DcMotor intake;
+    private Servo intake_servo_left;
+    private Servo intake_servo_right;
 
-    private Servo arm;
 
     public double P_DRIVE_GAIN = 0.02;
     public double P_TURN_GAIN = 0.035;
@@ -32,19 +35,21 @@ public class Drivetrain {
         front_right = hardwareMap.dcMotor.get("front_right");
         back_left = hardwareMap.dcMotor.get("back_left");
         back_right = hardwareMap.dcMotor.get("back_right");
-
-        arm = hardwareMap.get(Servo.class, "arm");
+        launcher = hardwareMap.dcMotor.get("launcher");
+        intake = hardwareMap.dcMotor.get("intake");
+        intake_servo_left = hardwareMap.servo.get("intake_servo_left");
+        intake_servo_right = hardwareMap.servo.get("intake_servo_right");
 
         //IMU HARDWARE MAPPING
         imu = hardwareMap.get(IMU.class, "imu");
-        RevHubOrientationOnRobot.LogoFacingDirection logoDirection = RevHubOrientationOnRobot.LogoFacingDirection.RIGHT;
-        RevHubOrientationOnRobot.UsbFacingDirection usbDirection = RevHubOrientationOnRobot.UsbFacingDirection.BACKWARD;
+        RevHubOrientationOnRobot.LogoFacingDirection logoDirection = RevHubOrientationOnRobot.LogoFacingDirection.UP;
+        RevHubOrientationOnRobot.UsbFacingDirection usbDirection = RevHubOrientationOnRobot.UsbFacingDirection.FORWARD;
         RevHubOrientationOnRobot orientationOnRobot = new RevHubOrientationOnRobot(logoDirection, usbDirection);
         imu.initialize(new IMU.Parameters(orientationOnRobot));
 
         // Setting directions
-        front_left.setDirection(DcMotor.Direction.REVERSE);
-        back_left.setDirection(DcMotor.Direction.REVERSE);
+        front_left.setDirection(DcMotor.Direction.FORWARD);
+        back_left.setDirection(DcMotor.Direction.FORWARD);
         front_right.setDirection(DcMotor.Direction.REVERSE);
         back_right.setDirection(DcMotor.Direction.REVERSE);
 
@@ -81,11 +86,6 @@ public class Drivetrain {
         setPowers(front_left_power, back_left_power, front_right_power, back_right_power);
     }
 
-    public void runArm (double arm_position) {
-        arm.setPosition(arm_position);
-    }
-
-    public double getArm() { return arm.getPosition(); }
 
     public double getSteeringCorrection(double desiredHeading, double proportionalGain) {
         double headingError = getHeading() - desiredHeading;
@@ -106,6 +106,21 @@ public class Drivetrain {
     public void driveStraight(double forward, double heading) {
         turnSpeed = getSteeringCorrection(heading, P_DRIVE_GAIN);
         drive(forward, 0, turnSpeed);
+    }
+
+    public void setLauncher(double launch_speed) {
+        launcher.setPower(launch_speed);
+    }
+
+    public void setIntake(double intake_speed) {
+        intake.setPower(intake_speed);
+    }
+
+    public void setRightServo(double right_servo_speed) {
+        intake_servo_right.setPosition(right_servo_speed);
+    }
+    public void setLeftServo(double left_servo_speed) {
+        intake_servo_left.setPosition(left_servo_speed);
     }
     public void driveStrafe(double right, double heading) {
         turnSpeed = getSteeringCorrection(heading, P_TURN_GAIN);

@@ -1,10 +1,10 @@
-package org.firstinspires.ftc.teamcode.Testing;
+package org.firstinspires.ftc.teamcode.NHSRoboticsCode.Base.Testing;
 
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.hardware.DcMotor;
 
-import org.firstinspires.ftc.teamcode.Mechanisms.Sensors;
+import org.firstinspires.ftc.teamcode.NHSRoboticsCode.Base.Mechanisms.Sensors;
 
 @TeleOp
 public class Car extends OpMode {

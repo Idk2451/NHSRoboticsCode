@@ -1,20 +1,17 @@
-package org.firstinspires.ftc.teamcode.Testing;
+package org.firstinspires.ftc.teamcode.NHSRoboticsCode.kaputdraconis.Opmode;
 
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
-import org.firstinspires.ftc.teamcode.Mechanisms.Drivetrain;
-import org.firstinspires.ftc.teamcode.Mechanisms.Sensors;
+import org.firstinspires.ftc.teamcode.NHSRoboticsCode.kaputdraconis.Mechanisms.Drivetrain;
 
 @TeleOp
 public class FieldDriving extends OpMode {
     Drivetrain drive = new Drivetrain();
-    Sensors sensor = new Sensors();
 
     @Override
     public void init() {
         drive.init(hardwareMap);
-        sensor.init(hardwareMap);
         drive.resetYaw();
     }
 
@@ -27,7 +24,15 @@ public class FieldDriving extends OpMode {
         float forward = -gamepad1.left_stick_y;
         float right = gamepad1.left_stick_x;
         float rotate = gamepad1.right_stick_x;
+        double launch = gamepad1.right_trigger + gamepad1.left_trigger;
 
         drive.driveFieldRelative(forward, right, rotate);
+        drive.setLauncher(launch);
+        if (gamepad1.triangle) {
+            drive.setIntake(3000);
+        }
+        if (gamepad1.x) {
+            drive.setIntake(0);
+        }
     }
 }

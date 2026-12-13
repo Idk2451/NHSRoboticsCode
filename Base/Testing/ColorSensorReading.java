@@ -1,9 +1,9 @@
-package org.firstinspires.ftc.teamcode.Testing;
+package org.firstinspires.ftc.teamcode.NHSRoboticsCode.Base.Testing;
 
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
-import org.firstinspires.ftc.teamcode.Mechanisms.Sensors;
+import org.firstinspires.ftc.teamcode.NHSRoboticsCode.Base.Mechanisms.Sensors;
 
 @TeleOp
 public class ColorSensorReading extends OpMode {
