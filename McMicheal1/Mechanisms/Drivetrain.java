@@ -4,7 +4,6 @@ import androidx.annotation.NonNull;
 
 import com.qualcomm.hardware.rev.RevHubOrientationOnRobot;
 import com.qualcomm.robotcore.hardware.DcMotor;
-import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.hardware.IMU;
 import com.qualcomm.robotcore.hardware.Servo;
@@ -118,6 +117,14 @@ public class Drivetrain {
 
     public void setIntake(double intake_speed) {
         intake.setPower(intake_speed);
+    }
+
+    public double getLeftServo () {
+        return intake_servo_left.getPosition();
+    }
+
+    public double getRightServo () {
+        return intake_servo_right.getPosition();
     }
 
     public void setRightServo(double right_servo_speed) {

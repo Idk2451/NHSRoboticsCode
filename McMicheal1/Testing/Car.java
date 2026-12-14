@@ -7,13 +7,13 @@ import com.qualcomm.robotcore.hardware.DcMotor;
 @TeleOp
 public class Car extends OpMode {
     private DcMotor core_motor;
-    private String  indicator;
+    private String motor_name;
 
 
     @Override
     public void init() {
         core_motor = hardwareMap.get(DcMotor.class, "front_right");
-        indicator = "front_right";
+        motor_name = "front_right";
     }
 
     @Override
@@ -25,24 +25,24 @@ public class Car extends OpMode {
         float speed = left_trigger_value + right_trigger_value;
         core_motor.setPower(speed);
         telemetry.addData("Motor power", speed);
-        telemetry.addData("Your are using motor: ", indicator);
+        telemetry.addData("Your are using motor: ", motor_name);
 
 
         if (gamepad1.dpad_right) {
             core_motor = hardwareMap.get(DcMotor.class, "front_right");
-            indicator = "front_right";
+            motor_name = "front_right";
         }
         if (gamepad1.dpad_left) {
             core_motor = hardwareMap.get(DcMotor.class, "front_left");
-            indicator = "front_left";
+            motor_name = "front_left";
         }
         if (gamepad1.dpad_up) {
             core_motor = hardwareMap.get(DcMotor.class, "back_right");
-            indicator = "back_right";
+            motor_name = "back_right";
         }
         if (gamepad1.dpad_down) {
             core_motor = hardwareMap.get(DcMotor.class, "back_left");
-            indicator = "back_left";
+            motor_name = "back_left";
         }
         telemetry.update();
     }
