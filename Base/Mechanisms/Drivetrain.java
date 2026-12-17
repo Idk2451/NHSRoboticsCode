@@ -6,7 +6,6 @@ import com.qualcomm.hardware.rev.RevHubOrientationOnRobot;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.hardware.IMU;
-import com.qualcomm.robotcore.hardware.Servo;
 import com.qualcomm.robotcore.util.Range;
 
 import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
@@ -21,8 +20,6 @@ public class Drivetrain {
     private DcMotor back_left;
     private DcMotor back_right;
 
-    private Servo arm;
-
     public double P_DRIVE_GAIN = 0.02;
     public double P_TURN_GAIN = 0.035;
     private double turnSpeed;
@@ -33,7 +30,6 @@ public class Drivetrain {
         back_left = hardwareMap.dcMotor.get("back_left");
         back_right = hardwareMap.dcMotor.get("back_right");
 
-        arm = hardwareMap.get(Servo.class, "arm");
 
         //IMU HARDWARE MAPPING
         imu = hardwareMap.get(IMU.class, "imu");
@@ -80,12 +76,6 @@ public class Drivetrain {
         double back_right_power = forward + right - rotate;
         setPowers(front_left_power, back_left_power, front_right_power, back_right_power);
     }
-
-    public void runArm (double arm_position) {
-        arm.setPosition(arm_position);
-    }
-
-    public double getArm() { return arm.getPosition(); }
 
     public double getSteeringCorrection(double desiredHeading, double proportionalGain) {
         double headingError = getHeading() - desiredHeading;

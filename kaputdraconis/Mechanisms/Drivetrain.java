@@ -117,6 +117,12 @@ public class Drivetrain {
         turnSpeed = getSteeringCorrection(heading, P_TURN_GAIN);
         drive(0, right, turnSpeed);
     }
+
+    public void resetIMU() {
+        //Encapsulation
+        imu.resetYaw();
+    }
+
     public void driveFieldRelative(double forward, double right, double rotate) {
         double robotAngle = imu.getRobotYawPitchRollAngles().getYaw(AngleUnit.RADIANS);
         // Convert to polar
