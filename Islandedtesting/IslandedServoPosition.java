@@ -5,7 +5,7 @@ import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.hardware.Servo;
 
 @TeleOp
-public class ServoPosition extends OpMode {
+public class IslandedServoPosition extends OpMode {
     private int servo_choice;
     private double servo_value;
     private Servo intake_servo_left;

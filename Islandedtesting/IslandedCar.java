@@ -5,7 +5,7 @@ import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.hardware.DcMotor;
 
 @TeleOp
-public class Car extends OpMode {
+public class IslandedCar extends OpMode {
     private DcMotor core_motor;
     private String motor_name;
 
